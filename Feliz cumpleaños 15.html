@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Feliz cumpleaños 15</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Karla:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#111a15; --surface:#1b2920; --line:#33483a; --paper:#e8dcc0; --ink:#efe6d2; --muted:#a9b5a6;
+  --pink:#f08cb4; --pink-deep:#c2386f; --gold:#ffd24d;
+  --display:"IM Fell English",Georgia,serif; --body:"Karla",system-ui,sans-serif;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:radial-gradient(ellipse at 50% 0%,#233a2c 0%,var(--bg) 60%) fixed;color:var(--ink);font:400 1.05rem/1.65 var(--body)}
+main{max-width:640px;margin:0 auto;padding:0 1.25rem 4rem}
+h1,h2{font-family:var(--display);font-weight:400;line-height:1.1;margin:0}
+.hero{text-align:center;padding:2.5rem 0 1rem}
+.hero svg{width:min(78vw,300px);height:auto;overflow:visible}
+.petal{transform-box:fill-box;transform-origin:50% 100%;transform:rotate(var(--r)) scale(.05);animation:bloom 2.2s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--i)*.14s)}
+@keyframes bloom{to{transform:rotate(var(--r)) scale(1)}}
+.stamen{opacity:0;animation:fade 1s 2s forwards}
+@keyframes fade{to{opacity:1}}
+h1{font-size:clamp(2.6rem,11vw,4.2rem);font-style:italic;margin-top:.5rem}
+.sub{color:var(--muted);margin:.75rem auto 0;max-width:30ch}
+section{margin-top:3.5rem}
+h2{font-size:1.9rem;margin-bottom:1rem}
+.dossier{background:var(--paper);color:#2a2418;border-radius:4px;padding:1.5rem 1.4rem;box-shadow:0 10px 30px rgba(0,0,0,.35);border-left:6px solid var(--pink-deep)}
+.dossier h2{color:#2a2418;font-size:1.5rem;margin-bottom:.75rem}
+.dossier dl{margin:0;display:grid;grid-template-columns:max-content 1fr;gap:.5rem 1.1rem}
+.dossier dt{font-weight:600}
+.dossier dd{margin:0}
+.field{display:grid;grid-template-columns:repeat(5,1fr);gap:.5rem;justify-items:center}
+.lily{all:unset;cursor:pointer;width:100%;max-width:84px;aspect-ratio:1;border-radius:50%;display:grid;place-items:center}
+.lily:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.lily svg{width:100%;height:100%;transform:scale(.5);filter:saturate(.25) brightness(.8);transition:transform .6s cubic-bezier(.2,.9,.3,1.3),filter .6s}
+.lily:hover svg{transform:scale(.62)}
+.lily.open svg{transform:scale(1);filter:none}
+.wish{min-height:5.5rem;margin-top:1.25rem;padding:1.1rem 1.3rem;background:var(--surface);border:1px solid var(--line);border-radius:6px;font-family:var(--display);font-size:1.3rem;font-style:italic}
+.count{color:var(--muted);font-size:.95rem;margin:.75rem 0 0}
+details{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:1rem 1.3rem}
+summary{cursor:pointer;font-family:var(--display);font-size:1.4rem;font-style:italic;color:var(--pink)}
+summary:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+details p{max-width:60ch}
+.sign{font-family:var(--display);font-style:italic;font-size:1.25rem;color:var(--pink)}
+footer{margin-top:4rem;text-align:center;color:var(--muted);font-family:var(--display);font-style:italic}
+.bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+@keyframes drift{from{transform:translateY(0) rotate(-8deg)}to{transform:translateY(-26px) rotate(8deg)}}
+main{position:relative;z-index:1}
+.locked main{visibility:hidden}
+.locked .petal,.locked .stamen{animation-play-state:paused}
+.intro{position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:calc(1.5rem + env(safe-area-inset-top,0px)) 1.5rem calc(1.5rem + env(safe-area-inset-bottom,0px));background:rgba(17,26,21,.8);backdrop-filter:blur(2px);transition:opacity .8s,visibility 0s .8s}
+.intro.gone{opacity:0;visibility:hidden}
+.intro .crest{width:140px;height:auto;margin-bottom:1.25rem}
+.intro h1{font-size:clamp(2.2rem,9vw,3.4rem);margin:0 0 .75rem}
+.intro p{max-width:32ch;color:var(--muted);margin:0 0 1.75rem}
+.intro button{font:600 1.05rem var(--body);color:#2a1020;background:var(--pink);border:0;border-radius:999px;padding:.8rem 2.4rem;cursor:pointer}
+.intro button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.bg svg{animation:none}.petal{animation:none;transform:rotate(var(--r))}.stamen{animation:none;opacity:1}.lily svg{transition:none}}
+</style>
+</head>
+<body class="locked">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="pg" x1="0" y1="0" x2="0" y2="-46" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#b52c66"/><stop offset=".45" stop-color="#e8679b"/><stop offset="1" stop-color="#f9c6dc"/>
+    </linearGradient>
+    <path id="pt" d="M0 0C-16 -12 -17 -36 0 -47C17 -36 16 -12 0 0Z" fill="url(#pg)"/>
+    <symbol id="lily" viewBox="-50 -50 100 100">
+      <g><use href="#pt" transform="rotate(0)"/><use href="#pt" transform="rotate(60)"/><use href="#pt" transform="rotate(120)"/><use href="#pt" transform="rotate(180)"/><use href="#pt" transform="rotate(240)"/><use href="#pt" transform="rotate(300)"/></g>
+      <g transform="scale(.7)" opacity=".85"><use href="#pt" transform="rotate(30)"/><use href="#pt" transform="rotate(90)"/><use href="#pt" transform="rotate(150)"/><use href="#pt" transform="rotate(210)"/><use href="#pt" transform="rotate(270)"/><use href="#pt" transform="rotate(330)"/></g>
+      <g stroke="#ffd24d" stroke-width="1.4" stroke-linecap="round" fill="#ffd24d"><path d="M0 0L-9 -14M0 0L0 -17M0 0L9 -14M0 0L-14 -5M0 0L14 -5"/><circle cx="-9" cy="-14" r="2"/><circle cx="0" cy="-17" r="2"/><circle cx="9" cy="-14" r="2"/><circle cx="-14" cy="-5" r="2"/><circle cx="14" cy="-5" r="2"/></g>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="bg" id="bg" aria-hidden="true"></div>
+
+<div class="intro" id="intro">
+  <svg class="crest" id="crest" viewBox="0 0 100 124" role="img" aria-label="Escudo con alas de la libertad"></svg>
+  <h1>Tengo algo para ti</h1>
+  <p>Hoy empieza un año nuevo para ti, y quise hacerte algo con todo mi cariño. Ábrelo cuando estés lista.</p>
+  <button type="button" id="open">Abrir</button>
+</div>
+
+<main>
+  <header class="hero">
+    <svg id="big" viewBox="-50 -50 100 100" role="img" aria-label="Un lirio rosa grande floreciendo"></svg>
+    <h1>Feliz 15, <span class="name">tú</span></h1>
+    <p class="sub">Hoy empieza un año nuevo, y esta página es solo para ti.</p>
+  </header>
+
+  <section>
+    <h2>15 lirios, 15 deseos</h2>
+    <p>Toca cada lirio para abrirlo. Dentro hay un deseo para ti.</p>
+    <div class="field" id="field"></div>
+    <div class="wish" id="wish" aria-live="polite">Elige un lirio.</div>
+    <p class="count" id="count">0 de 15 abiertos</p>
+  </section>
+
+  <section>
+    <details>
+      <summary>Abrir carta</summary>
+      <p>Hola, <span class="name">tú</span>.</p>
+      <p>Hay personas que llegan a la vida de uno y la vuelven un poquito más bonita. Tú eres una de ellas.</p>
+      <p>Cumplir 15 es un momento muy tuyo: dejas atrás una etapa y abres la puerta a otra, con todo por descubrir. No tengas miedo de ir despacio ni de soñar en grande; las dos cosas están bien.</p>
+      <p>Quise regalarte algo hecho a mano, con cariño y con tiempo, porque eso es lo que mereces. Elegí los lirios porque, como tú, no pasan desapercibidos: son grandes, delicados y están llenos de color.</p>
+      <p>Gracias por ser como eres. Que este año te traiga alegrías, buena música, abrazos sinceros y muchas razones para sonreír. Y que nunca olvides lo valiosa que eres.</p>
+      <p>¡Feliz cumpleaños!</p>
+      <p class="sign">Con todo mi cariño, Carlitos</p>
+    </details>
+  </section>
+
+  <footer><p>Que este año florezca contigo.</p></footer>
+</main>
+
+<script>
+// Cambia el nombre aquí
+var NOMBRE = "Lizz";
+document.querySelectorAll(".name").forEach(function(n){ n.textContent = NOMBRE; });
+
+// Lirio grande que florece
+var big = document.getElementById("big"), html = "";
+for (var i = 0; i < 12; i++) {
+  var outer = i < 6, r = outer ? i * 60 : (i - 6) * 60 + 30, s = outer ? 1 : .7;
+  html += '<g transform="scale(' + s + ')"><use class="petal" href="#pt" style="--r:' + r + 'deg;--i:' + (outer ? i : i + 1) + '"/></g>';
+}
+html += '<g class="stamen" stroke="#ffd24d" stroke-width="1.4" stroke-linecap="round" fill="#ffd24d"><path d="M0 0L-9 -14M0 0L0 -17M0 0L9 -14M0 0L-14 -5M0 0L14 -5"/><circle cx="-9" cy="-14" r="2"/><circle cx="0" cy="-17" r="2"/><circle cx="9" cy="-14" r="2"/><circle cx="-14" cy="-5" r="2"/><circle cx="14" cy="-5" r="2"/></g>';
+big.innerHTML = html;
+
+// 15 deseos
+var wishes = [
+  "Que este año te encuentre sonriendo más veces de las que puedas contar.",
+  "Que tengas a tu lado personas que te quieran tal como eres.",
+  "Que nunca dejes de ser tan única, tan tú.",
+  "Que tus días tengan luz, incluso los que lleguen nublados.",
+  "Que tengas el valor de ir tras lo que sueñas, aunque el camino sea largo.",
+  "Que te rías tanto que se te olvide por qué empezaste.",
+  "Que siempre haya una canción que te abrace cuando la necesites.",
+  "Que seas fuerte como el tallo y delicada como el pétalo.",
+  "Que lo difícil nunca tengas que cargarlo sola.",
+  "Que algún día conozcas ese lugar con el que tanto has soñado.",
+  "Que aprendas algo nuevo que te llene de emoción.",
+  "Que recibas todo el cariño que tú regalas sin darte cuenta.",
+  "Que confíes en ti, incluso en los días en que dudes.",
+  "Que florezcas a tu ritmo, sin prisa y sin compararte.",
+  "Que a los 16 sigas con los ojos tan brillantes como hoy."
+];
+var field = document.getElementById("field"), wish = document.getElementById("wish"), count = document.getElementById("count"), opened = 0;
+wishes.forEach(function(text, idx){
+  var b = document.createElement("button");
+  b.className = "lily"; b.type = "button"; b.setAttribute("aria-label", "Lirio " + (idx + 1));
+  b.innerHTML = '<svg viewBox="-50 -50 100 100" aria-hidden="true"><use href="#lily"/></svg>';
+  b.addEventListener("click", function(){
+    if (!b.classList.contains("open")) { b.classList.add("open"); opened++; }
+    wish.textContent = text;
+    count.textContent = opened < 15 ? opened + " de 15 abiertos" : "¡Los 15 abiertos! Feliz cumpleaños.";
+  });
+  field.appendChild(b);
+});
+
+// Lirios de fondo
+var bg = document.getElementById("bg");
+for (var k = 0; k < 16; k++) {
+  var s = document.createElementNS("http://www.w3.org/2000/svg", "svg"), z = 60 + Math.random() * 120;
+  s.setAttribute("viewBox", "-50 -50 100 100");
+  s.innerHTML = '<use href="#lily"/>';
+  s.style.cssText = "position:absolute;width:" + z + "px;height:" + z + "px;left:" + (Math.random() * 100 - 5) + "%;top:" + (Math.random() * 100 - 5) + "%;opacity:" + (.1 + Math.random() * .12) + ";animation:drift " + (20 + Math.random() * 20) + "s ease-in-out " + (-Math.random() * 20) + "s infinite alternate";
+  bg.appendChild(s);
+}
+
+// Escudo: alas de la libertad
+var cr = document.getElementById("crest"), w = "";
+for (var i = 0; i < 7; i++) {
+  var y = 98 - i * 10;
+  w += '<polygon points="51,' + (y + 2) + ' 61,' + (y - 8) + ' 61,' + (y - 3) + ' 51,' + (y + 6) + '"/>';
+  w += '<polygon points="63,' + (y - 4) + ' 73,' + (y - 14) + ' 73,' + (y - 9) + ' 63,' + (y + 1) + '"/>';
+}
+var tail = '<polygon points="52,98 28,116 30,118 55,102"/>';
+function wing(fill, mirror) {
+  return '<g fill="' + fill + '" stroke="#1b2920" stroke-width=".7" stroke-linejoin="round"' + (mirror ? ' transform="translate(100 0) scale(-1 1)"' : '') + '><g transform="rotate(12 50 104)">' + w + '</g>' + tail + '</g>';
+}
+cr.innerHTML = '<path d="M8 8H92V80L50 118L8 80Z" fill="#7d776f" stroke="#e8dcc0" stroke-width="2" stroke-linejoin="round"/><path d="M50 8V100M8 44H92" stroke="#5a554f" stroke-width="1.2"/>' + wing("#2c5aa0", true) + wing("#ece4cf", false);
+
+// Pantalla de entrada
+document.getElementById("open").addEventListener("click", function(){
+  document.body.classList.remove("locked");
+  document.getElementById("intro").classList.add("gone");
+});
+</script>
+</body>
+</html>
